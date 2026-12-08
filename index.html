@@ -481,11 +481,14 @@
   async function checkStatus() {
     try {
       const ctrl = new AbortController();
-      setTimeout(() => ctrl.abort(), 4000);
-      await fetch(CONFIG.n8nBase + CONFIG.healthWebhook, {
-        method: "OPTIONS", headers: HEADERS, signal: ctrl.signal
+      setTimeout(() => ctrl.abort(), 5000);
+      const res = await fetch(CONFIG.n8nBase + CONFIG.healthWebhook, {
+        method: "POST",
+        headers: HEADERS,
+        body: JSON.stringify({ action: "ping", source: "portfolio_health_check" }),
+        signal: ctrl.signal
       });
-      setStatus(true);
+      setStatus(res.ok);
     } catch {
       setStatus(false);
     }
